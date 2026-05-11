@@ -1,19 +1,23 @@
-# Arshman-Rand QoS Lockup 🚀
+# Network-Resilience-Research-PoC 🌐
 
-A high-performance Python Proof of Concept (PoC) designed to test the resilience of SOHO wireless routers against resource exhaustion via QoS Null frame injection and Source MAC randomization.
+A Python-based research tool designed to analyze the stress-handling capabilities of SOHO wireless networking hardware.
 
-## 🔬 Vulnerability Overview
-The **Arshman-Rand** logic exploits the way certain wireless firmware implementations handle high-priority Quality of Service (QoS) frames. By rapidly cycling through unique MAC addresses using `RandMAC()`, the tool forces the target hardware to:
-1. **Exhaust State Tables:** Fills the router's RAM with thousands of unique station entries.
-2. **Scheduler Deadlock:** Overloads the packet scheduler with priority management tasks.
-3. **Kernel Panic/DoS:** Triggers a complete hardware-level lockup or kernel crash.
+## 🔬 Project Overview
+This project investigates how specific wireless firmware implementations manage high-frequency QoS (Quality of Service) Null frames. The goal is to study resource allocation and state-table management in consumer-grade routers under heavy frame-load conditions.
+
+### 🧪 Research Focus:
+- **State Management:** Observation of how routers handle unique MAC address entries.
+- **Scheduler Analysis:** Testing the response time of packet prioritization logic.
+- **Hardware Stability:** Auditing the limits of SOHO hardware during high-frequency signaling.
+
+## 🛠️ Setup & Usage
+
+### 1. Requirements
+```bash
+pip install scapy netaddr
 
 ## 🛠️ Prerequisites & Setup
 Before running the script, ensure you have a wireless adapter that supports **Monitor Mode** and **Packet Injection**.
-
-### 1. Install Dependencies
-```bash
-pip install scapy netaddr
 
 # Step A: Start monitor mode
 sudo airmon-ng start wlan0
