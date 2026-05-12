@@ -9,12 +9,12 @@ class InvalidIfaceError(Exception): pass
 
 class QoS:
 
-    def __init__(self, router_ip, iface):
+    def __init__(self, router_mac, iface):
 
         logging.getLogger("scapy.runtime").setLevel(logging.ERROR)
         conf.verb = False
         self.iface = iface
-        self.router_ip = router_ip
+        self.router_mac = router_mac
 
     def payload_clean(self):
 
@@ -31,10 +31,9 @@ class QoS:
         rt_bytes = bytes.fromhex(clean_hex)
         rt = RadioTap(rt_bytes)
 
-        del(rt.addr2)
         del(rt.fcs)
-        rt[Dot11].addr1 = self.router_ip
-        rt[Dot11].addr3 = self.router_ip
+        rt[Dot11].addr1 = self.router_mac
+        rt[Dot11].addr3 = self.router_mac
 
         return rt
 
@@ -84,7 +83,7 @@ if __name__ == '__main__':
     def iface_input_validation():
 
         try:
-            iface = input("Enter Your Iface: ")
+            iface = input("[+] Enter Your Iface: ")
 
         except KeyboardInterrupt:
             print("\n[+] Exiting...")
